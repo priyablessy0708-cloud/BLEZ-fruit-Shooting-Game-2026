@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLEZ | Fruit Shooting Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="welcome" class="welcome-screen">
+    <div class="welcome-card">
+      <div class="brand-mark">B<span>✦</span></div>
+      <p class="eyebrow">MEMORY • AIM • SHOOT</p>
+      <h1>WELCOME TO <span>BLEZ</span><br>FRUIT SHOOTING GAME 🍎🎯</h1>
+      <p class="tagline">“Memorize the Fruits. Aim Your Shot. Beat Every Level!”</p>
+      <div class="welcome-art" aria-hidden="true">
+        <div class="art-leaf leaf-a"></div><div class="art-leaf leaf-b"></div>
+        <div class="art-fruit">🍎</div><div class="art-fruit">🍊</div><div class="art-fruit">🍇</div><div class="art-fruit">🍉</div>
+      </div>
+      <div class="howto">
+        <span>01 <b>MEMORIZE</b> fruits for 3 seconds</span>
+        <span>02 <b>REMEMBER</b> their shelf positions</span>
+        <span>03 <b>AIM & SHOOT</b> before shots run out</span>
+      </div>
+      <button id="playBtn" class="primary-btn">ENTER THE GAME <span>➜</span></button>
+      <p class="tiny-note">Headphones recommended for the shooting effects</p>
+    </div>
+  </main>
+
+  <main id="game" class="game-screen hidden">
+    <header class="topbar">
+      <a class="mini-brand" href="#" aria-label="BLEZ">BLEZ<span>✦</span></a>
+      <div class="level-pill">LEVEL <b id="levelNum">01</b></div>
+      <div class="stats">
+        <div><small>SCORE</small><b id="score">000</b></div>
+        <div><small>SHOTS LEFT</small><b id="shotsLeft">02</b></div>
+        <button id="soundBtn" class="sound-btn" title="Toggle sound">🔊</button>
+      </div>
+    </header>
+
+    <section class="game-heading">
+      <p class="eyebrow" id="phaseLabel">GET READY</p>
+      <h2 id="message">Memorize the fruits!</h2>
+      <p id="subMessage">Look carefully. You have 3 seconds.</p>
+      <div class="timer-track"><div id="timerBar"></div></div>
+    </section>
+
+    <section class="garden-scene">
+      <div class="garden-glow"></div>
+      <div class="hanging-vine vine-left">🌿</div><div class="hanging-vine vine-right">🌿</div>
+      <div class="plant plant-left"><span>🌱</span><i></i></div>
+      <div class="plant plant-right"><span>🪴</span><i></i></div>
+      <div class="shelf shelf-top">
+        <div class="shelf-plank"></div><div class="shelf-front"></div>
+        <div class="slots" id="topSlots"></div>
+      </div>
+      <div class="shelf shelf-bottom">
+        <div class="shelf-plank"></div><div class="shelf-front"></div>
+        <div class="slots" id="bottomSlots"></div>
+      </div>
+      <div class="wall-sign">THE FRUIT GARDEN <span>✦</span></div>
+      <div id="shootOverlay" class="shoot-overlay hidden">
+        <div class="shoot-text">SHOOT!</div>
+        <p>Find the fruit positions from memory</p>
+      </div>
+      <div id="flash" class="muzzle-flash"></div>
+    </section>
+
+    <section class="weapon-area">
+      <div class="weapon-hint" id="weaponHint">Tap the remembered fruit positions</div>
+      <div class="crosshair" aria-hidden="true"><i></i><b></b></div>
+      <div class="gun" aria-hidden="true">
+        <div class="gun-sight"></div><div class="gun-slide"><span>BLEZ</span></div>
+        <div class="gun-barrel"></div><div class="gun-grip"></div><div class="gun-trigger"></div>
+      </div>
+    </section>
+
+    <div id="resultPanel" class="result-panel hidden">
+      <div class="result-icon" id="resultIcon">🎯</div>
+      <h2 id="resultTitle">Level complete!</h2>
+      <p id="resultText">Great shooting!</p>
+      <div class="result-actions">
+        <button id="retryBtn" class="secondary-btn">↻ RETRY</button>
+        <button id="nextBtn" class="primary-btn">NEXT LEVEL ➜</button>
+      </div>
+    </div>
+    <footer>BLEZ FRUIT RANGE <span>•</span> STAY SHARP. SHOOT SMART.</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
